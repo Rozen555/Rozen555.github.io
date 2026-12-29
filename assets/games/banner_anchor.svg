@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d">
+  <title id="t">锚定者 Anchor - CIGA GameJam</title>
+  <desc id="d">Minimalist crimson-black-white graphic key art for Anchor CIGA GameJam indie prototype</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C0D12"/>
+      <stop offset="100%" stop-color="#171922"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <!-- Subtle architectural grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="225" x2="1200" y2="225"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="300" y1="0" x2="300" y2="675"/>
+    <line x1="600" y1="0" x2="600" y2="675"/>
+    <line x1="900" y1="0" x2="900" y2="675"/>
+  </g>
+  <!-- Bold Crimson Slash -->
+  <polygon points="735,0 825,0 545,675 455,675" fill="#E61624" opacity="0.92"/>
+  <polygon points="852,0 870,0 590,675 572,675" fill="#FFFFFF" opacity="0.18"/>
+  <!-- Stylized Geometric Anchor Emblem on Right -->
+  <g transform="translate(830, 338)">
+    <circle cx="0" cy="-120" r="34" fill="none" stroke="#F4F4F2" stroke-width="18"/>
+    <rect x="-12" y="-86" width="24" height="230" fill="#F4F4F2"/>
+    <rect x="-78" y="-36" width="156" height="22" fill="#F4F4F2"/>
+    <path d="M-132,36 L-98,18 C-76,92 -38,128 0,136 C38,128 76,92 98,18 L132,36 C106,128 54,174 0,186 C-54,174 -106,128 -132,36 Z" fill="#F4F4F2"/>
+    <polygon points="0,-138 14,-120 0,-102 -14,-120" fill="#E61624"/>
+  </g>
+  <!-- Editorial Title Typography Left -->
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <rect x="86" y="182" width="166" height="34" fill="#E61624"/>
+    <text x="102" y="205" fill="#FFFFFF" font-size="16" font-weight="700" letter-spacing="2">CIGA GAMEJAM</text>
+    <text x="84" y="322" fill="#F4F4F2" font-size="92" font-weight="900" letter-spacing="6">锚定者</text>
+    <text x="88" y="378" fill="#9FA4B2" font-size="24" font-weight="700" letter-spacing="8">ANCHOR // SOLO PROTOTYPE</text>
+    <line x1="88" y1="420" x2="430" y2="420" stroke="#E61624" stroke-width="4"/>
+    <text x="88" y="466" fill="#C7CBD6" font-size="22" font-weight="500">单人参赛独立动作生存原型 · 开源可玩 Demo</text>
+  </g>
+</svg>

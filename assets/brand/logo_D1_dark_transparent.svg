@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1024 1024"
+     width="1024"
+     height="1024"
+     role="img"
+     aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">Studio Logo - Transparent Dark-Scene Variant</title>
+  <desc id="logo-desc">Transparent studio emblem with off-white silhouette and crimson slash designed for dark backgrounds.</desc>
+  <g id="studio-mark">
+    <polygon id="left-mask" points="258.63,171.89 428.28,333.00 569.13,333.00 446.10,567.25 323.14,492.88 362.07,572.43 437.46,594.18 473.58,660.85 442.64,788.72 412.13,772.36 357.03,665.83 243.35,590.74 278.89,421.17" fill="#F6F6F4"/>
+    <polygon id="right-ear" points="777.43,228.89 752.44,417.75 677.30,343.49" fill="#F6F6F4"/>
+    <polygon id="blade-eye-slash" points="672.56,138.61 494.12,734.90 421.49,880.85 471.38,660.85 435.26,594.18 359.87,572.43 320.94,492.88 443.90,567.25" fill="#E61624"/>
+  </g>
+</svg>

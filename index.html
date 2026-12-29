@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>赤锋工作室 | CrimsonEdge Studio — 独立游戏开发与系统设计作品集</title>
+  <meta name="description" content="赤锋工作室（CrimsonEdge Studio）官方网站与独立游戏策划作品集。代表作《吞天：我从蝼蚁吞成上古妖神》《失理少女I：猩红修道院》《仙门捡漏王》等 13+ 款 TapTap 线上作品。">
+  <meta name="theme-color" content="#0B0C0F">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/logo_D1_red.svg">
+  <link rel="apple-touch-icon" href="assets/brand/avatar_red_256.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-slash-decor" aria-hidden="true"></div>
+
+  <!-- ==================== Top Navigation ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="#top" aria-label="赤锋工作室首页">
+        <span class="brand-mark">
+          <img src="assets/brand/logo_D1_red.svg" alt="赤锋工作室 Logo">
+        </span>
+        <span class="brand-text">
+          <span class="brand-cn">赤锋工作室</span>
+          <span class="brand-en">CRIMSONEDGE</span>
+        </span>
+      </a>
+
+      <nav id="navLinks" class="nav-links" aria-label="主导航">
+        <a href="#featured">主力代表作</a>
+        <a href="#all-works">全部作品</a>
+        <a href="#design-archive">策划档案</a>
+        <a href="#contact">商务与联系</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-slash" href="https://www.taptap.cn/developer/467456" target="_blank" rel="noopener noreferrer">
+          TapTap 厂商页 ↗
+        </a>
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== Hero Section ==================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="slash-pill">INDIE GAME STUDIO</span>
+            <span class="eyebrow-note">独立游戏厂牌 · 系统 / 玩法策划作品集</span>
+          </div>
+
+          <h1 class="hero-title">
+            赤锋工作室
+            <span class="accent-row">
+              <span class="en-stamp">CRIMSONEDGE</span>
+            </span>
+          </h1>
+
+          <p class="hero-lead">一锋破局，只做让玩家真正上头的独立游戏。</p>
+          <p class="hero-sub">
+            横跨山海动作 ARPG、暗黑哥特回合 RPG、手绘修仙经营与物理模拟等多个赛道——拒绝廉价换皮，把每一分精力砸在核心机制创新、高辨识视觉与扎实单机体验上。
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-slash" href="#featured">查看主力代表作 ↓</a>
+            <a class="btn btn-ghost" href="https://www.taptap.cn/developer/467456" target="_blank" rel="noopener noreferrer">前往 TapTap 官方厂商页 ↗</a>
+            <a class="btn btn-ghost" href="#design-archive">阅读策划作品集</a>
+          </div>
+
+          <div id="heroStats" class="hero-stats" aria-label="工作室核心数据"></div>
+        </div>
+
+        <div class="hero-stage" aria-hidden="true">
+          <div class="emblem-frame">
+            <span class="emblem-corner-red"></span>
+            <span class="emblem-corner-white"></span>
+            <img class="emblem-hero-svg" src="assets/brand/logo_D1_red.svg" alt="赤锋工作室 斩锋灵面徽标">
+            <span class="emblem-tag">CRIMSONEDGE // ORIGINAL CRAFT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01 Featured Works (C-Position) ==================== -->
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 // FEATURED TITLES</div>
+            <h2 class="section-title">主力代表作</h2>
+          </div>
+          <p class="section-desc">
+            三款风格迥异的核心旗帜作品：从 9.3 分山海吞噬动作、8.9 分暗黑哥特回合制到淡墨手绘修仙经营，点击任意一张查看玩法与系统设计复盘。
+          </p>
+        </div>
+
+        <div id="featuredGrid" class="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 All Works Matrix ==================== -->
+    <section id="all-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 // COMPLETE CATALOG</div>
+            <h2 class="section-title">全系列作品库</h2>
+          </div>
+          <div id="filterBar" class="filter-bar" role="tablist" aria-label="按品类筛选作品"></div>
+        </div>
+
+        <div id="allGamesGrid" class="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 Design Archive (Planner Portfolio) ==================== -->
+    <section id="design-archive" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 // GAME DESIGN ARCHIVE</div>
+            <h2 class="section-title">系统与玩法策划档案</h2>
+          </div>
+          <p class="section-desc">
+            面向游戏行业同行与团队的个人系统策划作品集——展示真实上线项目之外的玩法抽象、关卡拆解与独立原型实践。
+          </p>
+        </div>
+
+        <div class="portfolio-layout">
+          <aside class="designer-card">
+            <div class="designer-role">CREATOR // SYSTEM &amp; GAMEPLAY DESIGNER</div>
+            <h3>主创定位：系统与玩法设计 × 全链路独立落地</h3>
+            <p>
+              专注于核心机制构建、跨系统交互涌现与高爽感局内循环设计。所有作品均经历从纸面机制抽象、原型跑通、实机手感打磨到公开上架接收真实玩家反馈的完整周期。
+            </p>
+            <ul class="pillar-list">
+              <li>
+                <span class="pillar-num">01</span>
+                <span><strong>差异化核心循环</strong>：拒绝数值套壳，围绕清晰的核心动词（吞噬破茧、削韧狂渊、跨宗抢牌、活体嫁接）建立规则级乐趣。</span>
+              </li>
+              <li>
+                <span class="pillar-num">02</span>
+                <span><strong>零基础萌新上手体验</strong>：用可视化界面与前 3 分钟高潮节奏替代冗长教学墙，把复杂构筑藏在顺滑直觉之后。</span>
+              </li>
+              <li>
+                <span class="pillar-num">03</span>
+                <span><strong>实证驱动与真机交付</strong>：坚持完整闭环体验与真实玩家反馈迭代，独立交付 13+ 款 TapTap 线上作品及多款 GameJam 原型。</span>
+              </li>
+            </ul>
+          </aside>
+
+          <div id="docsStack" class="docs-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 Contact ==================== -->
+    <section id="contact" class="section" style="border-bottom:none;">
+      <div class="container">
+        <div class="contact-banner">
+          <div>
+            <div class="section-kicker">04 // STUDIO &amp; CONTACT</div>
+            <h2 class="contact-title">商务合作、发行洽谈或交流玩法设计</h2>
+            <p class="contact-sub">
+              欢迎通过邮件联系我们，或直接访问 TapTap 官方厂商主页体验赤锋工作室（CrimsonEdge）全部已上线作品。
+            </p>
+          </div>
+
+          <div class="contact-cards">
+            <div class="contact-row">
+              <div class="contact-meta">
+                <span class="contact-label">官方联系邮箱 / EMAIL</span>
+                <a class="contact-val" href="mailto:17734010980@163.com">17734010980@163.com</a>
+              </div>
+              <button id="copyEmailBtn" class="mini-cta" type="button">复制邮箱</button>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-meta">
+                <span class="contact-label">TapTap 官方厂商页</span>
+                <span class="contact-val">taptap.cn/developer/467456</span>
+              </div>
+              <a class="mini-cta" href="https://www.taptap.cn/developer/467456" target="_blank" rel="noopener noreferrer">前往主页 ↗</a>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-meta">
+                <span class="contact-label">GitHub 开源原型</span>
+                <span class="contact-val">github.com/Rozen555</span>
+              </div>
+              <a class="mini-cta" href="https://github.com/Rozen555" target="_blank" rel="noopener noreferrer">访问 GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/brand/logo_D1_red.svg" alt="赤锋工作室">
+        <span>© 2026 赤锋工作室 · CrimsonEdge Studio</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.taptap.cn/developer/467456" target="_blank" rel="noopener noreferrer">TapTap 厂商页</a>
+        <a href="mailto:17734010980@163.com">17734010980@163.com</a>
+        <a href="#top">返回顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== Game Detail Modal ==================== -->
+  <div id="gameModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button id="modalClose" class="modal-close" type="button" aria-label="关闭详情">×</button>
+      <img id="modalBanner" class="modal-banner" src="" alt="">
+      <div class="modal-body">
+        <div class="modal-head">
+          <img id="modalIcon" class="modal-icon" src="" alt="">
+          <div>
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <div id="modalSub" class="modal-sub"></div>
+          </div>
+        </div>
+
+        <p id="modalPitch" class="modal-pitch"></p>
+        <div id="modalTags" class="tag-row"></div>
+
+        <div class="modal-block">
+          <h5>核心体验与亮点 // HIGHLIGHTS</h5>
+          <ul id="modalHighlights" class="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-block">
+          <h5>系统策划视角 // DESIGN NOTE</h5>
+          <div id="modalDesignNote" class="design-callout"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="modalCloseBtn" class="btn btn-ghost" type="button">关闭窗口</button>
+          <a id="modalPrimaryLink" class="btn btn-primary btn-slash" href="#" target="_blank" rel="noopener noreferrer">前往 TapTap 游玩 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
