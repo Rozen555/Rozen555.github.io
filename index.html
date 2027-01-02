@@ -48,8 +48,8 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-eyebrow">
-            <span class="slash-pill">INDIE GAME STUDIO</span>
-            <span class="eyebrow-note">独立游戏厂牌 · 系统 / 玩法策划作品集</span>
+            <span class="slash-pill">INDIE GAME ARCHIVE</span>
+            <span class="eyebrow-note">独立游戏厂牌 · 永久作品档案馆 &amp; 策划作品集</span>
           </div>
 
           <h1 class="hero-title">
@@ -61,7 +61,7 @@
 
           <p class="hero-lead">一锋破局，只做让玩家真正上头的独立游戏。</p>
           <p class="hero-sub">
-            横跨山海动作 ARPG、暗黑哥特回合 RPG、手绘修仙经营与物理模拟等多个赛道——拒绝廉价换皮，把每一分精力砸在核心机制创新、高辨识视觉与扎实单机体验上。
+            横跨山海动作 ARPG、暗黑哥特回合 RPG、无限流刷宝、手绘修仙经营与 3D 驾驶模拟——全部 16 部原创作品的主视觉、高清实机画廊与系统设计复盘均已在本站独立永久归档，不因平台下架而失传。
           </p>
 
           <div class="hero-cta">
@@ -93,7 +93,7 @@
             <h2 class="section-title">主力代表作</h2>
           </div>
           <p class="section-desc">
-            三款风格迥异的核心旗帜作品：从 9.3 分山海吞噬动作、8.9 分暗黑哥特回合制到淡墨手绘修仙经营，点击任意一张查看玩法与系统设计复盘。
+            三款风格迥异的核心旗帜作品：9.3 分山海吞噬动作、9.4 分暗黑哥特回合制与淡墨手绘修仙经营，点击任意一张即可浏览站内完整实机画廊与系统复盘。
           </p>
         </div>
 
@@ -106,10 +106,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">02 // COMPLETE CATALOG</div>
-            <h2 class="section-title">全系列作品库</h2>
+            <div class="section-kicker">02 // COMPLETE PERMANENT ARCHIVE</div>
+            <h2 class="section-title">全系列作品档案馆</h2>
           </div>
-          <div id="filterBar" class="filter-bar" role="tablist" aria-label="按品类筛选作品"></div>
+          <div id="filterBar" class="filter-bar" role="tablist" aria-label="按品类或归档状态筛选作品"></div>
         </div>
 
         <div id="allGamesGrid" class="games-grid"></div>
@@ -214,11 +214,19 @@
     </div>
   </footer>
 
-  <!-- ==================== Game Detail Modal ==================== -->
+  <!-- ==================== Game Detail Modal with Interactive Gallery ==================== -->
   <div id="gameModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel">
       <button id="modalClose" class="modal-close" type="button" aria-label="关闭详情">×</button>
-      <img id="modalBanner" class="modal-banner" src="" alt="">
+      <div class="modal-gallery">
+        <div class="modal-stage">
+          <img id="modalBanner" class="modal-banner" src="" alt="">
+          <button id="galleryPrev" class="gallery-nav gallery-prev" type="button" aria-label="上一张实机图">‹</button>
+          <button id="galleryNext" class="gallery-nav gallery-next" type="button" aria-label="下一张实机图">›</button>
+          <span id="galleryCounter" class="gallery-counter">1 / 5</span>
+        </div>
+        <div id="galleryThumbs" class="gallery-thumbs" aria-label="实机图缩略导航"></div>
+      </div>
       <div class="modal-body">
         <div class="modal-head">
           <img id="modalIcon" class="modal-icon" src="" alt="">
@@ -229,6 +237,7 @@
         </div>
 
         <p id="modalPitch" class="modal-pitch"></p>
+        <div id="modalArchiveNotice" class="archive-notice" style="display:none;"></div>
         <div id="modalTags" class="tag-row"></div>
 
         <div class="modal-block">
