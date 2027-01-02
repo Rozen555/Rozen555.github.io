@@ -12,19 +12,33 @@ function escapeHtml(str) {
 }
 
 function isArchived(game) {
-  if (game.status === "open") return false;
+  if (game.status === "open" || game.status === "web") return false;
   return STUDIO_CONFIG.archiveAllTapTap || game.status === "archived";
 }
 
-function getEffectiveAction(game) {
-  // Always prefer non-expiring external links (Bilibili full walkthrough / GitHub demo) for archived/open titles
-  if (game.externalUrl) {
-    return { url: game.externalUrl, label: game.externalLabel || "查看相关资料" };
+function getActions(game) {
+  // Primary CTA priority: 1) Instant Web Play -> 2) External (Bilibili/GitHub) -> 3) Live TapTap
+  let primary = null;
+  let secondary = null;
+
+  if (game.playUrl) {
+    primary = { url: game.playUrl, label: "▶ 网页直接开玩" };
+    if (game.externalUrl) {
+      secondary = { url: game.externalUrl, label: game.externalLabel || "更多版本" };
+    } else if (!isArchived(game) && game.taptapUrl) {
+      secondary = { url: game.taptapUrl, label: "TapTap 商店页" };
+    }
+  } else if (game.externalUrl) {
+    primary = { url: game.externalUrl, label: game.externalLabel || "查看详情" };
+  } else if (!isArchived(game) && game.taptapUrl) {
+    primary = { url: game.taptapUrl, label: "TapTap 商店页" };
   }
-  if (!isArchived(game) && game.taptapUrl) {
-    return { url: game.taptapUrl, label: "TapTap 商店页" };
-  }
-  return null;
+
+  return {
+    primary,
+    secondary,
+    download: game.downloadUrl || null
+  };
 }
 
 // ==================== Render Hero Stats ====================
@@ -53,10 +67,10 @@ function renderFeatured() {
   host.innerHTML = featured
     .map((g, idx) => {
       const isHero = idx === 0;
-      const action = getEffectiveAction(g);
+      const { primary } = getActions(g);
       const totalPhotos = 1 + (g.screenshots?.length || 0);
       return `
-        <article class="feat-card ${isHero ? "is-hero-card" : ""}" data-game-id="${escapeHtml(g.id)}" tabindex="0" role="button" aria-label="查看《${escapeHtml(g.title)}》永久档案与实机画廊">
+        <article class="feat-card ${isHero ? "is-hero-card" : ""}" data-game-id="${escapeHtml(g.id)}" tabindex="0" role="button" aria-label="查看《${escapeHtml(g.title)}》档案与试玩">
           <div class="feat-media">
             <img src="${escapeHtml(g.banner)}" alt="${escapeHtml(g.title)} 主视觉">
             <span class="feat-badge">${escapeHtml(g.featuredBadge)}</span>
@@ -77,10 +91,10 @@ function renderFeatured() {
               </div>
             </div>
             <div class="feat-footer">
-              <span class="text-action">查看实机画廊与设计复盘 →</span>
+              <span class="text-action">${g.downloadUrl ? "实机画廊 / 离线下载 / 复盘 →" : "实机画廊 / 系统复盘 →"}</span>
               ${
-                action
-                  ? `<a class="direct-link" href="${escapeHtml(action.url)}" target="_blank" rel="noopener noreferrer" data-stop-modal="true">${escapeHtml(action.label)} ↗</a>`
+                primary
+                  ? `<a class="direct-link" href="${escapeHtml(primary.url)}" target="_blank" rel="noopener noreferrer" data-stop-modal="true">${escapeHtml(primary.label)} ↗</a>`
                   : `<span class="direct-link">永久归档</span>`
               }
             </div>
@@ -92,9 +106,12 @@ function renderFeatured() {
 }
 
 // ==================== Render 02 All Games Archive Matrix ====================
-let activeFilter = "more";
+let activeFilter = "all";
 
 function getStatusBadgeHtml(g) {
+  if (g.playUrl) {
+    return `<span class="status-chip is-playable">▶ 网页直玩</span>`;
+  }
   if (g.status === "open") {
     return `<span class="status-chip is-open">开源原型</span>`;
   }
@@ -111,14 +128,12 @@ function renderAllGames() {
   const host = $("#allGamesGrid");
   if (!host) return;
   let list;
-  if (activeFilter === "more") {
-    list = GAMES.filter((g) => !g.featured && !g.hideInDefaultMore);
-  } else if (activeFilter === "all") {
+  if (activeFilter === "all") {
     list = GAMES;
+  } else if (activeFilter === "playable") {
+    list = GAMES.filter((g) => Boolean(g.playUrl));
   } else if (activeFilter === "archived") {
     list = GAMES.filter((g) => isArchived(g));
-  } else if (activeFilter === "live") {
-    list = GAMES.filter((g) => !isArchived(g) && g.status !== "open");
   } else {
     list = GAMES.filter((g) => g.category === activeFilter);
   }
@@ -127,7 +142,7 @@ function renderAllGames() {
     .map((g) => {
       const totalPhotos = 1 + (g.screenshots?.length || 0);
       return `
-      <article class="game-card" data-game-id="${escapeHtml(g.id)}" tabindex="0" role="button" aria-label="查看《${escapeHtml(g.title)}》档案与实机图">
+      <article class="game-card" data-game-id="${escapeHtml(g.id)}" tabindex="0" role="button" aria-label="查看《${escapeHtml(g.title)}》档案与试玩">
         <div class="game-thumb">
           <img class="banner" src="${escapeHtml(g.banner)}" alt="${escapeHtml(g.title)} 封面">
           ${getStatusBadgeHtml(g)}
@@ -143,8 +158,12 @@ function renderAllGames() {
           <h3 class="game-name">${escapeHtml(g.title)}</h3>
           <p class="game-pitch">${escapeHtml(g.pitch)}</p>
           <div class="game-bottom">
-            <span>${escapeHtml(isArchived(g) ? "本站永久留档" : g.platform)}</span>
-            <span class="more">实机画廊与复盘 →</span>
+            ${
+              g.playUrl
+                ? `<a class="game-quick-play" href="${escapeHtml(g.playUrl)}" target="_blank" rel="noopener noreferrer" data-stop-modal="true">▶ 直接开玩</a>`
+                : `<span>${escapeHtml(isArchived(g) ? "本站永久留档" : g.platform)}</span>`
+            }
+            <span class="more">${g.downloadUrl ? "详情与下载 →" : "画廊与复盘 →"}</span>
           </div>
         </div>
       </article>`;
@@ -156,9 +175,8 @@ function setupFilters() {
   const bar = $("#filterBar");
   if (!bar) return;
   const counts = {
-    more: GAMES.filter((g) => !g.featured && !g.hideInDefaultMore).length,
     all: GAMES.length,
-    live: GAMES.filter((g) => !isArchived(g) && g.status !== "open").length,
+    playable: GAMES.filter((g) => Boolean(g.playUrl)).length,
     archived: GAMES.filter((g) => isArchived(g)).length,
     action: GAMES.filter((g) => g.category === "action").length,
     xianxia: GAMES.filter((g) => g.category === "xianxia").length,
@@ -166,10 +184,9 @@ function setupFilters() {
     jam: GAMES.filter((g) => g.category === "jam").length
   };
   const tabs = [
-    { key: "more", label: `其余作品 (${counts.more})` },
-    { key: "all", label: `全部档案 (${counts.all})` },
-    { key: "live", label: `目前在架 (${counts.live})` },
-    { key: "archived", label: `永久归档 (${counts.archived})` },
+    { key: "all", label: `全部作品 (${counts.all})` },
+    { key: "playable", label: `▶ 网页直玩 (${counts.playable})` },
+    { key: "archived", label: `下架永久归档 (${counts.archived})` },
     { key: "action", label: `动作 / RPG (${counts.action})` },
     { key: "xianxia", label: `修仙 / 奇幻 (${counts.xianxia})` },
     { key: "sim", label: `模拟经营 (${counts.sim})` },
@@ -277,11 +294,13 @@ function openGameModal(gameId) {
   $("#modalTitle").textContent = game.title;
 
   const archived = isArchived(game);
-  const statusPill = archived
-    ? `<span style="color:#e61624;font-weight:800;">● 本站永久归档</span>`
-    : game.status === "open"
-      ? `<span style="color:#f4f4f2;font-weight:800;">● 开源原型</span>`
-      : `<span style="color:#45d483;font-weight:800;">● TapTap 在架</span>`;
+  const statusPill = game.playUrl
+    ? `<span style="color:#45d483;font-weight:800;">● 网页即点即玩 + 离线下载</span>`
+    : archived
+      ? `<span style="color:#e61624;font-weight:800;">● 本站永久归档</span>`
+      : game.status === "open"
+        ? `<span style="color:#f4f4f2;font-weight:800;">● 开源原型</span>`
+        : `<span style="color:#45d483;font-weight:800;">● TapTap 在架</span>`;
 
   $("#modalSub").innerHTML = `
     ${statusPill}
@@ -293,10 +312,10 @@ function openGameModal(gameId) {
   $("#modalPitch").textContent = game.pitch;
 
   const noticeEl = $("#modalArchiveNotice");
-  if (archived) {
+  if (archived || game.archiveNote) {
     noticeEl.textContent =
       game.archiveNote ||
-      "本作已完成 TapTap 阶段发行并永久归档至本站，完整封面、多张高清实机图与系统设计复盘均已本地固化保存。";
+      "本作已在本站永久留档，完整封面、多张高清实机图与系统设计复盘均已本地固化保存。";
     noticeEl.style.display = "block";
   } else {
     noticeEl.style.display = "none";
@@ -310,14 +329,32 @@ function openGameModal(gameId) {
     .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
     .join("");
 
-  const cta = $("#modalPrimaryLink");
-  const action = getEffectiveAction(game);
-  if (action) {
-    cta.href = action.url;
-    cta.textContent = `${action.label} ↗`;
-    cta.style.display = "inline-flex";
+  const { primary, secondary, download } = getActions(game);
+
+  const primaryEl = $("#modalPrimaryLink");
+  if (primary) {
+    primaryEl.href = primary.url;
+    primaryEl.textContent = `${primary.label} ↗`;
+    primaryEl.style.display = "inline-flex";
   } else {
-    cta.style.display = "none";
+    primaryEl.style.display = "none";
+  }
+
+  const downloadEl = $("#modalDownloadLink");
+  if (download) {
+    downloadEl.href = download;
+    downloadEl.style.display = "inline-flex";
+  } else {
+    downloadEl.style.display = "none";
+  }
+
+  const secondaryEl = $("#modalSecondaryLink");
+  if (secondary) {
+    secondaryEl.href = secondary.url;
+    secondaryEl.textContent = `${secondary.label} ↗`;
+    secondaryEl.style.display = "inline-flex";
+  } else {
+    secondaryEl.style.display = "none";
   }
 
   modal.classList.add("is-open");

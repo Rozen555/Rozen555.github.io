@@ -1,26 +1,30 @@
-// 赤锋工作室 · CrimsonEdge Studio 永久作品档案馆 & 策划作品集数据配置
+// 赤锋工作室 · CrimsonEdge Studio 永久作品档案馆 & 网页直玩大厅配置
 // -----------------------------------------------------------------------------
 // 【防下架死链维护指南】
-// 1. 后续如果某款游戏从 TapTap 永久下架：只需把对应作品的 status 从 "live" 改为 "archived"，
-//    网站会自动隐藏 TapTap 外链（零 404 死链）并保留全部本地主视觉、4 张高清实机画廊与历史成绩！
-// 2. 如果未来 TapTap 全部下架：只需把下方 archiveAllTapTap 改为 true，全站一键切为纯站内永久归档模式。
+// 1. 凡带 playUrl 的作品均已部署到本站同域网页游乐厅 (https://rozen555.github.io/arcade/...)，
+//    并配齐离线一键启动压缩包 (downloadUrl)，彻底摆脱第三方平台限制，点开即玩、随时可下载！
+// 2. 后续如果某款仍在架的游戏从 TapTap 永久下架：只需把 status 从 "live" 改为 "archived"
+//    （或把下方 archiveAllTapTap 改为 true 一键全切），自动隐藏 TapTap 链接，保留网页直玩、下载与画廊。
 // -----------------------------------------------------------------------------
+
+const ARCADE_BASE = "https://rozen555.github.io/arcade";
+const RELEASE_BASE = "https://github.com/Rozen555/arcade/releases/download/v1.0-offline";
 
 export const STUDIO_CONFIG = {
   nameCn: "赤锋工作室",
   nameEn: "CRIMSONEDGE",
   alias: "CrimsonEdge",
-  archiveAllTapTap: false, // 一键总开关：true 时自动隐藏全部 TapTap 商店外链，保留全站永久档案画廊
+  archiveAllTapTap: false,
   tagline: "一锋破局，只做让玩家真正上头的独立游戏",
-  subTagline: "横跨山海动作 ARPG、暗黑哥特回合 RPG、无限流刷宝、手绘修仙经营与 3D 驾驶模拟——所有作品主视觉、实机画廊与系统设计复盘均已在本站永久留档。",
+  subTagline: "收录全部 17 部独立游戏作品——其中 10 款网页版现已直接部署至本站，点开浏览器零安装免费畅玩并支持离线包下载，不因平台下架而失传。",
   taptapDeveloperUrl: "https://www.taptap.cn/developer/467456",
   githubUrl: "https://github.com/Rozen555",
   email: "17734010980@163.com",
   stats: [
-    { value: "16", suffix: "部", label: "永久归档原创游戏作品" },
+    { value: "10", suffix: "款", label: "网页零安装直接开玩" },
+    { value: "17", suffix: "部", label: "永久归档原创游戏作品" },
     { value: "6.1", suffix: "万+", label: "累计真实玩家关注" },
-    { value: "9.4", suffix: "分", label: "代表作最高 TapTap 评分" },
-    { value: "60", suffix: "+", label: "站内永久留存高清实机图" }
+    { value: "9.4", suffix: "分", label: "代表作最高 TapTap 评分" }
   ]
 };
 
@@ -31,7 +35,7 @@ export const GAMES = [
     status: "live",
     featured: true,
     featuredRank: 1,
-    featuredBadge: "代表作 · 动作榜 #29",
+    featuredBadge: "代表作 · 网页直玩 / 动作榜 #29",
     title: "吞天：我从蝼蚁吞成上古妖神",
     shortTitle: "吞天",
     category: "action",
@@ -39,15 +43,15 @@ export const GAMES = [
     rating: "9.3",
     fans: 38950,
     fansText: "3.89万 关注",
-    platform: "TapTap（移动端 / PC）",
-    tags: ["山海经", "吞噬进化", "动作肉鸽", "横屏即时制"],
+    platform: "网页直接开玩 / TapTap / 离线下载",
+    tags: ["网页直玩", "山海经", "吞噬进化", "动作肉鸽"],
     pitch: "从一只蝼蚁起步，捕食积累血脉走向不同破茧分支，把山海异兽的狩猎本能与器官传承焊进爽快即时动作里。",
     highlights: [
       "9 阶血脉进化树与多路线破茧形态：盘绞、吸吞、振翅俯冲各自拥有独立本相被动与专属狩猎手感。",
       "旧形态器官传承 + 局内成长三选一构筑，彻底避免“换皮升数值”，让每一世进化都有质变打法。",
-      "累计收获 3.89 万+ 真实玩家关注，曾登 TapTap 动作榜第 29 名，稳定保持 9.3 高口碑。"
+      "累计收获 3.89 万+ 真实玩家关注，曾登 TapTap 动作榜第 29 名；现已同步提供中文网页直玩版、国际英文网页版与离线下载包。"
     ],
-    designNote: "核心系统设计重点解决“大鱼吃小鱼中后期单调”问题：将成长拆解为【捕食积累血脉 → 阶段三选一微变 → 破茧形态质变 + 妖王招式机制博弈】，并用脚底支点程序动画与 Lua GC 帧率治理稳住手机端流畅度。",
+    designNote: "核心系统设计重点解决“大鱼吃小鱼中后期单调”问题：将成长拆解为【捕食积累血脉 → 阶段三选一微变 → 破茧形态质变 + 妖王招式机制博弈】，并用脚底支点程序动画与 GC 帧率治理稳住流畅度。",
     banner: "assets/games/banner_1007974.jpg",
     icon: "assets/games/icon_1007974.jpg",
     screenshots: [
@@ -56,6 +60,10 @@ export const GAMES = [
       "assets/shots/shot_1007974_3.jpg",
       "assets/shots/shot_1007974_4.jpg"
     ],
+    playUrl: `${ARCADE_BASE}/tuntian/`,
+    downloadUrl: `${RELEASE_BASE}/tuntian-offline-web.zip`,
+    externalUrl: `${ARCADE_BASE}/mythic-devourer/`,
+    externalLabel: "国际英文网页版",
     taptapUrl: "https://www.taptap.cn/app/1007974"
   },
   {
@@ -95,7 +103,7 @@ export const GAMES = [
     status: "live",
     featured: true,
     featuredRank: 3,
-    featuredBadge: "手绘经营 · Steam 筹备中",
+    featuredBadge: "网页直玩 · 手绘修仙经营",
     title: "仙门捡漏王",
     shortTitle: "仙门捡漏王",
     category: "sim",
@@ -103,13 +111,13 @@ export const GAMES = [
     rating: "7.8",
     fans: 1667,
     fansText: "1,667 关注",
-    platform: "TapTap / Steam 筹备",
-    tags: ["淡墨手绘", "格子背包", "估价竞拍", "四身份剧本"],
+    platform: "网页直接开玩 / TapTap / 离线下载",
+    tags: ["网页直玩", "淡墨手绘", "格子背包", "四身份剧本"],
     pitch: "修仙也要还债过日子！拆盲袋、拼异形储物袋、摆摊砍价、赌仓房竞拍，用一件件旧物逆天改命。",
     highlights: [
       "四大差异化开局身份（外门杂役、直播散修、落魄少主、宗门弃徒），各有独立还款压力与致富曲线。",
       "异形格子背包 × 载重取舍 × 坊市行情波动 × 盲盒仓房竞拍，构成极易上头的日循环决策流。",
-      "标志性的“淡、简、平、松弛”淡墨手绘画风，并同步打造买断制横屏 Steam 扩展版。"
+      "标志性的淡墨手绘画风，现已开放网页即点即玩与离线可玩包下载。"
     ],
     designNote: "从零重构了回收经营类的中后期经济曲线：通过“身份专属经营手段 + 延迟到账/仓房竞拍高风险博弈 + 收藏图鉴长线目标”，避免同类游戏前 10 天爽完后迅速数值膨胀崩盘。",
     banner: "assets/games/banner_1019402.jpg",
@@ -120,10 +128,230 @@ export const GAMES = [
       "assets/shots/shot_1019402_3.jpg",
       "assets/shots/shot_1019402_4.jpg"
     ],
+    playUrl: `${ARCADE_BASE}/jianlouwang/`,
+    downloadUrl: `${RELEASE_BASE}/jianlouwang-offline-web.zip`,
     taptapUrl: "https://www.taptap.cn/app/1019402"
   },
 
-  // ================= 其余 12 款完整发行作品（正好组成 4×3 满阵） =================
+  // ================= 全部其余作品（含已下架复活直玩 + 新作 + 网页原创） =================
+  {
+    id: "1143558",
+    status: "archived",
+    featured: false,
+    title: "掌中仙宗：开局一座破山门",
+    category: "xianxia",
+    categoryLabel: "像素修仙策略自走棋",
+    rating: "",
+    fans: 865,
+    fansText: "网页复活直玩",
+    platform: "网页直接开玩 / 离线下载",
+    archiveNote: "本作已从 TapTap 下架，完整中文网页版与离线可玩包已永久安置在本站，点击下方「网页直接开玩」即可秒开畅玩！",
+    tags: ["网页直玩", "抢牌缝合", "九大宗门", "100张秘牌"],
+    pitch: "开局只有 3×3 破山门！打赢直接明抢敌宗秘牌，把剑阵、万魂幡、毒蛊缝在同一张棋盘上打穿 33 年天劫。",
+    highlights: [
+      "100 张秘牌、27 条开宗大道、40 组跨宗奇观合阵、36 件法宝与 48 道仙诏深度构筑。",
+      "核心爽点“打赢抢牌 + 跨宗合阵”：让正道剑阵与魔道万魂幡撞出规则级连锁反应。",
+      "九大修仙宗门拥有完全独立的底层规则与护山神兽，已完整搬入官网永久在线畅玩。"
+    ],
+    designNote: "打造了高密度涌现式策略棋盘：把传统自走棋的“买牌升星”重构为“征伐缴获敌宗建筑 + 跨宗叠放触发奇观质变”。",
+    banner: "assets/games/banner_1143558.jpg",
+    icon: "assets/games/icon_1143558.jpg",
+    screenshots: [
+      "assets/shots/shot_1143558_1.jpg",
+      "assets/shots/shot_1143558_2.jpg",
+      "assets/shots/shot_1143558_3.jpg",
+      "assets/shots/shot_1143558_4.jpg"
+    ],
+    playUrl: `${ARCADE_BASE}/pocket-sects/`,
+    downloadUrl: `${RELEASE_BASE}/pocket-sects-offline-web.zip`
+  },
+  {
+    id: "1124676",
+    status: "archived",
+    featured: false,
+    title: "我在末日焊战车",
+    category: "action",
+    categoryLabel: "网格拼装 × 公路肉鸽",
+    rating: "",
+    fans: 515,
+    fansText: "网页复活直玩",
+    platform: "网页直接开玩 / 离线下载 / B站实况",
+    archiveNote: "本作已从 TapTap 下架，完整网页可玩版、离线一键包与 B 站 10 集 1080p 官方全流程实况均已永久安置在本站。",
+    tags: ["网页直玩", "车架即背包", "电焊融合", "10集实况"],
+    pitch: "把战车车架当背包！在有限格子里焊满机枪、炮台与异变核，踩死油门一路撞穿末日尸潮与机械巨兽。",
+    highlights: [
+      "融合「空间网格背包拼装」与「横屏公路飙车动作」双核玩法，浏览器点开即玩。",
+      "同类武器电焊升星、异变核心邻接连携质变，以及 12 种蓝图传说融合武器。",
+      "同步留存 B 站 10 集原生 1080p 全主线实况录像与离线可玩压缩包。"
+    ],
+    designNote: "将静态背包构筑转译到动态公路推进战场，让车架上的空间排布直接决定火力扇区、承伤结构与核心邻接加成。",
+    banner: "assets/games/banner_1124676.jpg",
+    icon: "assets/games/icon_1124676.jpg",
+    screenshots: [
+      "assets/shots/shot_1124676_1.jpg",
+      "assets/shots/shot_1124676_2.jpg",
+      "assets/shots/shot_1124676_3.jpg",
+      "assets/shots/shot_1124676_4.jpg"
+    ],
+    playUrl: `${ARCADE_BASE}/tieji-zhanche/`,
+    downloadUrl: `${RELEASE_BASE}/tieji-zhanche-offline-web.zip`,
+    externalUrl: "https://www.bilibili.com/video/BV1BTCPzKEd4",
+    externalLabel: "B 站 10 集实况"
+  },
+  {
+    id: "1171842",
+    status: "archived",
+    featured: false,
+    title: "荒山仙境",
+    category: "xianxia",
+    categoryLabel: "治愈像素 × 造景养成",
+    rating: "",
+    fans: 94,
+    fansText: "网页复活直玩",
+    platform: "网页直接开玩 / 离线下载",
+    archiveNote: "本作已从 TapTap 下架，完整网页可玩版与离线压缩包已永久安置在本站，随时可体验拖云降雨、引泉蓄湖的治愈仙境。",
+    tags: ["网页直玩", "一雨绿荒山", "像素治愈", "65脉星图"],
+    pitch: "开局只有一座光秃秃的云巅荒山！引泉蓄湖、拖云降雨，亲眼看枯崖一寸寸化作桃林绿洲与碧波瑶池。",
+    highlights: [
+      "极具治愈正反馈的地形实时绿化与引水蓄湖演出：手指/鼠标拖云到哪，甘霖与花海便铺开到哪。",
+      "65 脉洞天星图驱动四向扩张：灵木花海、瑶池大湖、晶石矿脉与御风自动采收。"
+    ],
+    designNote: "用极直观的“荒芜→葱郁”实时地貌视觉变化替代冰冷的数值跳字，拉满轻度玩家的即时成就感。",
+    banner: "assets/games/banner_1171842.jpg",
+    icon: "assets/games/icon_1171842.jpg",
+    screenshots: [
+      "assets/shots/shot_1171842_1.jpg",
+      "assets/shots/shot_1171842_2.jpg",
+      "assets/shots/shot_1171842_3.jpg",
+      "assets/shots/shot_1171842_4.jpg"
+    ],
+    playUrl: `${ARCADE_BASE}/xianshan/`,
+    downloadUrl: `${RELEASE_BASE}/xianshan-offline-web.zip`
+  },
+  {
+    id: "ink-elixir",
+    status: "web",
+    isNew: true,
+    featured: false,
+    title: "墨韵丹青：天仙炼丹铺 (Ink & Elixir)",
+    category: "sim",
+    categoryLabel: "水墨物理炼丹模拟",
+    rating: "",
+    fans: 0,
+    fansText: "纯网页原创",
+    platform: "网页直接开玩 / 离线下载（EN）",
+    tags: ["网页直玩", "水墨版画", "物理捣药", "五行炼丹"],
+    pitch: "明清水墨版画风物理炼丹铺！在青玉药臼亲手研磨 32 味灵草、搅动太极药鼎走卷轴行丹、铜秤砍价并引天劫赌双倍仙丹。",
+    highlights: [
+      "全触感物理炼丹工作台：鼠标真实揉磨草药、太极药鼎搅动寻路、风箱控火与五行相生相克化学反应。",
+      "三大活态丹方卷轴 × 36 味仙丹 × 12 秘方 × 48 组民俗奇客谜题砍价与竹园育药系统。",
+      "面向海外 Web 平台打造的原创英文独立佳作，本站免外网 SDK 零延迟秒开即玩。"
+    ],
+    designNote: "结合触觉模拟与空间路径规划，将传统炼丹从“点按钮读条”改造成充满手感与风险博弈（引三道天雷博双倍神丹）的沉浸工艺体验。",
+    banner: "assets/games/banner_ink_elixir.jpg",
+    icon: "assets/games/icon_ink_elixir.jpg",
+    screenshots: [
+      "assets/shots/shot_ink_elixir_1.jpg",
+      "assets/shots/shot_ink_elixir_2.jpg",
+      "assets/shots/shot_ink_elixir_3.jpg",
+      "assets/shots/shot_ink_elixir_4.jpg"
+    ],
+    playUrl: `${ARCADE_BASE}/ink-elixir/`,
+    downloadUrl: `${RELEASE_BASE}/ink-elixir-offline-web.zip`
+  },
+  {
+    id: "997644",
+    status: "live",
+    featured: false,
+    title: "修仙：我能垂钓诸天万界",
+    category: "xianxia",
+    categoryLabel: "异物钓鱼 × 修仙模拟",
+    rating: "8.9",
+    fans: 5083,
+    fansText: "5,083 关注",
+    platform: "网页直接开玩 / TapTap / 离线下载",
+    tags: ["网页直玩", "8.9 高分", "诸天异物", "张力提竿"],
+    pitch: "别人钓鱼，你从古井里钓诸天——飞剑、赛博义体，甚至泥头车都能上钩！",
+    highlights: [
+      "突破常规钓鱼边界的脑洞图鉴体系：修仙法宝、江湖秘籍、赛博义体、星际残骸全可入网。",
+      "手感紧凑的浮漂抓机与拉锯张力博弈，搭配图鉴羁绊与境界突破的轻放置长线成长。",
+      "累计 5,083 关注、8.9 高分好评，现已同步支持网页直玩与离线下载。"
+    ],
+    designNote: "将强玩梗的“诸天离谱掉落奇观”与经典钓鱼拉锯正反馈结合，用极低上手门槛做出强社交晒图传播力。",
+    banner: "assets/games/banner_997644.jpg",
+    icon: "assets/games/icon_997644.jpg",
+    screenshots: [
+      "assets/shots/shot_997644_1.jpg",
+      "assets/shots/shot_997644_2.jpg",
+      "assets/shots/shot_997644_3.jpg",
+      "assets/shots/shot_997644_4.jpg"
+    ],
+    playUrl: `${ARCADE_BASE}/chuidiao/`,
+    downloadUrl: `${RELEASE_BASE}/chuidiao-offline-web.zip`,
+    taptapUrl: "https://www.taptap.cn/app/997644"
+  },
+  {
+    id: "1104223",
+    status: "live",
+    featured: false,
+    title: "护航俱乐部模拟器",
+    category: "sim",
+    categoryLabel: "电竞搜打撤 × 大楼经营",
+    rating: "",
+    fans: 940,
+    fansText: "940 关注",
+    platform: "网页直接开玩 / TapTap / 离线下载",
+    tags: ["网页直玩", "搜打撤", "双栋大楼", "55位手绘角色"],
+    pitch: "从街角破旧机房起步，招募电竞打手接单护航、亲自指挥搜打撤摸大红，一步步扩建成双栋豪门大厦！",
+    highlights: [
+      "8 阶总部 × A/B 双栋 12 大功能房与 16 组楼层共鸣，44 名 Q 版角色在大楼内活态穿梭互动。",
+      "55 位原创手绘角色立绘（王牌打手、星探候选人、特色 VIP 金主）与红品拍卖行经济循环。",
+      "完整网页版与离线包均已部署在本站，手机电脑随时畅玩。"
+    ],
+    designNote: "围绕“高风险高回报摸大红订单”搭建双层循环：微观单局撤离收益反哺宏观大楼功能房共鸣与王牌梯队建设。",
+    banner: "assets/games/banner_1104223.jpg",
+    icon: "assets/games/icon_1104223.jpg",
+    screenshots: [
+      "assets/shots/shot_1104223_1.jpg",
+      "assets/shots/shot_1104223_2.jpg",
+      "assets/shots/shot_1104223_3.jpg",
+      "assets/shots/shot_1104223_4.jpg"
+    ],
+    playUrl: `${ARCADE_BASE}/escort-club/`,
+    downloadUrl: `${RELEASE_BASE}/escort-club-offline-web.zip`,
+    taptapUrl: "https://www.taptap.cn/app/1104223"
+  },
+  {
+    id: "1166662",
+    status: "live",
+    featured: false,
+    title: "万蛊灵境",
+    category: "xianxia",
+    categoryLabel: "奇虫嫁接 × 即时斗虫",
+    rating: "8.1",
+    fans: 809,
+    fansText: "809 关注",
+    platform: "网页直接开玩 / TapTap / 离线下载",
+    tags: ["网页直玩", "8.1 高分", "跨种嫁接", "物理斗虫"],
+    pitch: "收服 35 种奇虫，把不同物种的口器、翅翼与尾器自由跨种嫁接到一只虫身上，上台斗出离谱物理奇观！",
+    highlights: [
+      "19 种口器 × 13 种翅翼 × 14 种尾器自由跨物种拼接，外形与招式动作实时改写。",
+      "巴掌大的孔雀跳蛛装上吞天巨口能活吞巨兜撞壁，13 组实战物理奇观自带名场面。",
+      "TapTap 评分 8.1，现已支持网页直接开玩与离线包下载。"
+    ],
+    designNote: "以“部件级组装驱动物理招式涌现”为核心架构，避免纯比战力数值，让玩家把乐趣集中在发现离谱生态组合。",
+    banner: "assets/games/banner_1166662.jpg",
+    icon: "assets/games/icon_1166662.jpg",
+    screenshots: [
+      "assets/shots/shot_1166662_1.jpg",
+      "assets/shots/shot_1166662_2.jpg",
+      "assets/shots/shot_1166662_3.jpg",
+      "assets/shots/shot_1166662_4.jpg"
+    ],
+    playUrl: `${ARCADE_BASE}/wangu-lingjing/`,
+    downloadUrl: `${RELEASE_BASE}/wangu-lingjing-offline-web.zip`,
+    taptapUrl: "https://www.taptap.cn/app/1166662"
+  },
   {
     id: "1199422",
     status: "live",
@@ -143,7 +371,7 @@ export const GAMES = [
       "5 槽位 15 门手绘全屏水墨绝学 + 即时制精准弹反处刑 + 基因锁爆发，兼顾轻松刷宝与高能操作感。",
       "十六血统自由双修触发跨系化学反应，向十一重轮回与千层界限发起挑战。"
     ],
-    designNote: "面向无限流刷宝玩家重构了开局前 3 秒反馈节奏（0.48s 落地即斩）与“多武器动作体系 × 双血统化学反应”长线构筑，兼顾挂机轻松感与 BOSS 破防爆发张力。",
+    designNote: "面向无限流刷宝玩家重构了开局前 3 秒反馈节奏（0.48s 落地即斩）与“多武器动作体系 × 双血统化学反应”长线构筑。",
     banner: "assets/games/banner_1199422.jpg",
     icon: "assets/games/icon_1199422.jpg",
     screenshots: [
@@ -173,7 +401,7 @@ export const GAMES = [
       "即时自动战斗与底部行囊/锻造/换装同屏无缝并行，随时试剑看血条，零切换割裂感。",
       "深耕暗黑刷宝核心乐趣：词缀取舍、符文之语底材组合与职业套装长线追逐。"
     ],
-    designNote: "瞄准竖屏刷宝放置 RPG 玩家的纯正“出货 + 配装”爽点，以三角色共享秘库放大每一次暗金掉落的有效惊喜率，把操作摩擦力压到最低。",
+    designNote: "瞄准竖屏刷宝放置 RPG 玩家的纯正“出货 + 配装”爽点，以三角色共享秘库放大每一次暗金掉落的有效惊喜率。",
     banner: "assets/games/banner_1239291.jpg",
     icon: "assets/games/icon_1239291.jpg",
     screenshots: [
@@ -212,35 +440,6 @@ export const GAMES = [
       "assets/shots/shot_953233_4.jpg"
     ],
     taptapUrl: "https://www.taptap.cn/app/953233"
-  },
-  {
-    id: "997644",
-    status: "live",
-    featured: false,
-    title: "修仙：我能垂钓诸天万界",
-    category: "xianxia",
-    categoryLabel: "异物钓鱼 × 修仙模拟",
-    rating: "8.9",
-    fans: 5083,
-    fansText: "5,083 关注",
-    platform: "TapTap",
-    tags: ["8.9 高分", "诸天异物", "张力提竿", "修仙养成"],
-    pitch: "别人钓鱼，你从古井里钓诸天——飞剑、赛博义体，甚至泥头车都能上钩！",
-    highlights: [
-      "突破常规钓鱼边界的脑洞图鉴体系：修仙法宝、江湖秘籍、赛博义体、星际残骸全可入网。",
-      "手感紧凑的浮漂抓机与拉锯张力博弈，搭配图鉴羁绊与境界突破的轻放置长线成长。",
-      "累计 5,083 关注、8.9 高分好评。"
-    ],
-    designNote: "将强玩梗的“诸天离谱掉落奇观”与经典钓鱼拉锯正反馈结合，用极低上手门槛做出强社交晒图传播力。",
-    banner: "assets/games/banner_997644.jpg",
-    icon: "assets/games/icon_997644.jpg",
-    screenshots: [
-      "assets/shots/shot_997644_1.jpg",
-      "assets/shots/shot_997644_2.jpg",
-      "assets/shots/shot_997644_3.jpg",
-      "assets/shots/shot_997644_4.jpg"
-    ],
-    taptapUrl: "https://www.taptap.cn/app/997644"
   },
   {
     id: "1024038",
@@ -301,154 +500,6 @@ export const GAMES = [
     taptapUrl: "https://www.taptap.cn/app/1209196"
   },
   {
-    id: "1104223",
-    status: "live",
-    featured: false,
-    title: "护航俱乐部模拟器",
-    category: "sim",
-    categoryLabel: "电竞搜打撤 × 大楼经营",
-    rating: "",
-    fans: 940,
-    fansText: "940 关注",
-    platform: "TapTap",
-    tags: ["搜打撤", "双栋大楼", "55位手绘角色", "俱乐部经营"],
-    pitch: "从街角破旧机房起步，招募电竞打手接单护航、亲自指挥搜打撤摸大红，一步步扩建成双栋豪门大厦！",
-    highlights: [
-      "8 阶总部 × A/B 双栋 12 大功能房与 16 组楼层共鸣，44 名 Q 版角色在大楼内活态穿梭互动。",
-      "55 位原创手绘角色立绘（王牌打手、星探候选人、特色 VIP 金主）与红品拍卖行经济循环。",
-      "将“摸金搜打撤刺激感”与“俱乐部经营扩建”无缝咬合。"
-    ],
-    designNote: "围绕“高风险高回报摸大红订单”搭建双层循环：微观单局撤离收益反哺宏观大楼功能房共鸣与王牌梯队建设。",
-    banner: "assets/games/banner_1104223.jpg",
-    icon: "assets/games/icon_1104223.jpg",
-    screenshots: [
-      "assets/shots/shot_1104223_1.jpg",
-      "assets/shots/shot_1104223_2.jpg",
-      "assets/shots/shot_1104223_3.jpg",
-      "assets/shots/shot_1104223_4.jpg"
-    ],
-    taptapUrl: "https://www.taptap.cn/app/1104223"
-  },
-  {
-    id: "1166662",
-    status: "live",
-    featured: false,
-    title: "万蛊灵境",
-    category: "xianxia",
-    categoryLabel: "奇虫嫁接 × 即时斗虫",
-    rating: "8.1",
-    fans: 809,
-    fansText: "809 关注",
-    platform: "TapTap",
-    tags: ["8.1 高分", "跨种嫁接", "即时物理斗虫", "抓宠"],
-    pitch: "收服 35 种奇虫，把不同物种的口器、翅翼与尾器自由跨种嫁接到一只虫身上，上台斗出离谱物理奇观！",
-    highlights: [
-      "19 种口器 × 13 种翅翼 × 14 种尾器自由跨物种拼接，外形与招式动作实时改写。",
-      "巴掌大的孔雀跳蛛装上吞天巨口能活吞巨兜撞壁，13 组实战物理奇观自带名场面。",
-      "TapTap 评分 8.1，主打明快奇幻博物联赛体验。"
-    ],
-    designNote: "以“部件级组装驱动物理招式涌现”为核心架构，避免纯比战力数值，让玩家把乐趣集中在发现离谱生态组合。",
-    banner: "assets/games/banner_1166662.jpg",
-    icon: "assets/games/icon_1166662.jpg",
-    screenshots: [
-      "assets/shots/shot_1166662_1.jpg",
-      "assets/shots/shot_1166662_2.jpg",
-      "assets/shots/shot_1166662_3.jpg",
-      "assets/shots/shot_1166662_4.jpg"
-    ],
-    taptapUrl: "https://www.taptap.cn/app/1166662"
-  },
-
-  // ================= 已永久归档留存作品（零 TapTap 404 死链，站内完整保存 4 张实机画廊） =================
-  {
-    id: "1143558",
-    status: "archived",
-    featured: false,
-    title: "掌中仙宗：开局一座破山门",
-    category: "xianxia",
-    categoryLabel: "像素修仙策略自走棋",
-    rating: "",
-    fans: 865,
-    fansText: "历史 865 关注",
-    platform: "永久档案留存（原 TapTap 发行）",
-    archiveNote: "本作已从 TapTap 下架并完成全套美术与玩法资料归档，点开上方画廊可完整浏览九大宗门与棋盘合阵实机画面。",
-    tags: ["官网归档", "抢牌缝合", "九大宗门", "100张秘牌"],
-    pitch: "开局只有 3×3 破山门！打赢直接明抢敌宗秘牌，把剑阵、万魂幡、毒蛊缝在同一张棋盘上打穿 33 年天劫。",
-    highlights: [
-      "100 张秘牌、27 条开宗大道、40 组跨宗奇观合阵、36 件法宝与 48 道仙诏深度构筑。",
-      "核心爽点“打赢抢牌 + 跨宗合阵”：让正道剑阵与魔道万魂幡撞出规则级连锁反应。",
-      "九大修仙宗门拥有完全独立的底层规则与护山神兽，500+ 精绘像素素材零复用。"
-    ],
-    designNote: "打造了高密度涌现式策略棋盘：把传统自走棋的“买牌升星”重构为“征伐缴获敌宗建筑 + 跨宗叠放触发奇观质变”，并实现了广播级音频动态限幅。",
-    banner: "assets/games/banner_1143558.jpg",
-    icon: "assets/games/icon_1143558.jpg",
-    screenshots: [
-      "assets/shots/shot_1143558_1.jpg",
-      "assets/shots/shot_1143558_2.jpg",
-      "assets/shots/shot_1143558_3.jpg",
-      "assets/shots/shot_1143558_4.jpg"
-    ]
-  },
-  {
-    id: "1124676",
-    status: "archived",
-    featured: false,
-    title: "我在末日焊战车",
-    category: "action",
-    categoryLabel: "网格拼装 × 公路肉鸽",
-    rating: "",
-    fans: 515,
-    fansText: "历史 515 关注",
-    platform: "永久档案留存 · 含 B 站 10 集全流程实况",
-    archiveNote: "本作已从 TapTap 下架归档，站内永久保留高清实机截图，并可直达观看 B 站 10 集原生 1080p 官方全主线实况合集。",
-    tags: ["官网归档", "车架即背包", "电焊融合", "10集实况"],
-    pitch: "把战车车架当背包！在有限格子里焊满机枪、炮台与异变核，踩死油门一路撞穿末日尸潮与机械巨兽。",
-    highlights: [
-      "融合「空间网格背包拼装」与「横屏公路飙车动作」双核玩法。",
-      "同类武器电焊升星、异变核心邻接连携质变，以及 12 种蓝图传说融合武器。",
-      "完整留存 B 站 10 集原生 1080p 全主线实况录像，十大战区首领全程可看。"
-    ],
-    designNote: "将静态背包构筑转译到动态公路推进战场，让车架上的空间排布直接决定火力扇区、承伤结构与核心邻接加成。",
-    banner: "assets/games/banner_1124676.jpg",
-    icon: "assets/games/icon_1124676.jpg",
-    screenshots: [
-      "assets/shots/shot_1124676_1.jpg",
-      "assets/shots/shot_1124676_2.jpg",
-      "assets/shots/shot_1124676_3.jpg",
-      "assets/shots/shot_1124676_4.jpg"
-    ],
-    externalUrl: "https://www.bilibili.com/video/BV1BTCPzKEd4",
-    externalLabel: "观看 B 站 10 集全流程实况"
-  },
-  {
-    id: "1171842",
-    status: "archived",
-    featured: false,
-    title: "荒山仙境",
-    category: "xianxia",
-    categoryLabel: "治愈像素 × 造景养成",
-    rating: "",
-    fans: 94,
-    fansText: "永久归档",
-    platform: "永久档案留存（原 TapTap 发行）",
-    archiveNote: "本作已从 TapTap 下架并完成站内永久归档，完整保存了降雨绿化、瑶池蓄湖与 65 脉洞天星图高清实机画面。",
-    tags: ["官网归档", "一雨绿荒山", "像素治愈", "65脉星图"],
-    pitch: "开局只有一座光秃秃的云巅荒山！引泉蓄湖、拖云降雨，亲眼看枯崖一寸寸化作桃林绿洲与碧波瑶池。",
-    highlights: [
-      "极具治愈正反馈的地形实时绿化与引水蓄湖演出：手指拖云到哪，甘霖与花海便铺开到哪。",
-      "65 脉洞天星图驱动四向扩张：灵木花海、瑶池大湖、晶石矿脉与御风自动采收。"
-    ],
-    designNote: "用极直观的“荒芜→葱郁”实时地貌视觉变化替代冰冷的数值跳字，拉满轻度玩家的即时成就感。",
-    banner: "assets/games/banner_1171842.jpg",
-    icon: "assets/games/icon_1171842.jpg",
-    screenshots: [
-      "assets/shots/shot_1171842_1.jpg",
-      "assets/shots/shot_1171842_2.jpg",
-      "assets/shots/shot_1171842_3.jpg",
-      "assets/shots/shot_1171842_4.jpg"
-    ]
-  },
-  {
     id: "1089991",
     status: "archived",
     featured: false,
@@ -459,7 +510,7 @@ export const GAMES = [
     fans: 90,
     fansText: "永久归档",
     platform: "永久档案留存（原 TapTap 发行）",
-    archiveNote: "本作已从 TapTap 下架并完成站内永久归档，可点击画廊浏览光圈抢拆、连环翻牌与星盘科技树实机画面。",
+    archiveNote: "本作已从 TapTap 下架并完成站内永久图文与实机画廊归档（仅 Lua 引擎工程，暂未做网页移植）。",
     tags: ["官网归档", "35秒一局", "93位角色", "连环翻牌"],
     pitch: "化身直播间主播，35 秒一局单指拖光圈狂拆满桌盲袋，下播许愿碰对连环翻牌冲刺隐藏烫金！",
     highlights: [
@@ -476,13 +527,10 @@ export const GAMES = [
       "assets/shots/shot_1089991_4.jpg"
     ]
   },
-
-  // ================= 独立开源 GameJam 原型 =================
   {
     id: "anchor",
     status: "open",
     featured: false,
-    hideInDefaultMore: true, // 默认在「03 策划档案」重点展示，切「全部作品 (16)」或「GameJam」时自动同框呈现
     title: "锚定者 (Anchor)",
     category: "jam",
     categoryLabel: "CIGA GameJam · 单人原型",
@@ -501,7 +549,7 @@ export const GAMES = [
     icon: "assets/brand/avatar_red_256.png",
     screenshots: [],
     externalUrl: "https://github.com/Rozen555/survivor-game",
-    externalLabel: "查看 GitHub 开源仓库"
+    externalLabel: "查看 GitHub 原型"
   }
 ];
 
@@ -533,6 +581,6 @@ export const DESIGN_DOCS = [
     summary: "聚焦系统/玩法设计一线实战：如何用“形态本相差异化 + 阶段成长三选一 + 跨宗合阵涌现”根治中小团队游戏的中后期玩法枯竭，跑通从原型到商业上线的完整闭环。",
     tags: ["玩法涌现", "留存节奏", "全链路交付"],
     actionGameId: "1007974",
-    linkLabel: "查看《吞天》实机与复盘"
+    linkLabel: "体验《吞天》网页版与复盘"
   }
 ];
