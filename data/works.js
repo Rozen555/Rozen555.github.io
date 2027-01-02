@@ -9,6 +9,8 @@
 
 const ARCADE_BASE = "https://rozen555.github.io/arcade";
 const RELEASE_BASE = "https://github.com/Rozen555/arcade/releases/download/v1.0-offline";
+const ARCADE_PLUS_BASE = "https://rozen555.github.io/arcade-plus";
+const RELEASE_PLUS_BASE = "https://github.com/Rozen555/arcade-plus/releases/download/v1.0-offline";
 
 export const STUDIO_CONFIG = {
   nameCn: "赤锋工作室",
@@ -16,13 +18,13 @@ export const STUDIO_CONFIG = {
   alias: "CrimsonEdge",
   archiveAllTapTap: false,
   tagline: "一锋破局，只做让玩家真正上头的独立游戏",
-  subTagline: "收录全部 17 部独立游戏作品——其中 10 款网页版现已直接部署至本站，点开浏览器零安装免费畅玩并支持离线包下载，不因平台下架而失传。",
+  subTagline: "收录全部 20 部原创独立游戏作品——涵盖 10 款原生 H5 与 10 款自研 WebAssembly 引擎全量直出作品（含《镇诡司》《六面镇魔骰》《渡厄仙舟》3 款官网首发未上架新作），20 款网页版全部零安装即点即玩并支持独立离线包下载。",
   taptapDeveloperUrl: "https://www.taptap.cn/developer/467456",
   githubUrl: "https://github.com/Rozen555",
   email: "17734010980@163.com",
   stats: [
-    { value: "10", suffix: "款", label: "网页零安装直接开玩" },
-    { value: "17", suffix: "部", label: "永久归档原创游戏作品" },
+    { value: "20", suffix: "款", label: "网页零安装直接开玩" },
+    { value: "20", suffix: "部", label: "永久归档原创游戏作品" },
     { value: "6.1", suffix: "万+", label: "累计真实玩家关注" },
     { value: "9.4", suffix: "分", label: "代表作最高 TapTap 评分" }
   ]
@@ -71,7 +73,7 @@ export const GAMES = [
     status: "live",
     featured: true,
     featuredRank: 2,
-    featuredBadge: "暗黑美学 · 9.4 最高分",
+    featuredBadge: "网页直玩 · 9.4 最高分",
     title: "失理少女 I：猩红修道院",
     shortTitle: "失理少女 I",
     category: "action",
@@ -79,13 +81,13 @@ export const GAMES = [
     rating: "9.4",
     fans: 1214,
     fansText: "1,214 关注",
-    platform: "TapTap（横屏 1080p）",
-    tags: ["9.4 高分", "暗黑哥特", "战术回合", "纯单机16角色"],
-    pitch: "踏入代罪的猩红修道院，与十六位身负诅咒的少女并肩作战——削韧破防、唤起狂渊黑化，撕碎延续三百年的契约枷锁。",
+    platform: "网页直接开玩 / TapTap / 离线下载",
+    tags: ["网页直玩", "9.4 高分", "暗黑哥特", "全员日语CV"],
+    pitch: "踏入代罪的猩红修道院，与十九位身负诅咒的少女并肩作战——削韧破防、唤起狂渊黑化，撕碎延续三百年的契约枷锁。",
     highlights: [
-      "纯单机良心体验：无付费数值墙，全图鉴 16 位暗黑哥特少女与全套 SSR 均可通过游玩寻访集齐。",
+      "纯单机良心体验：无付费数值墙，全图鉴暗黑哥特少女、十轨管弦交响 BGM 与全员日语声优实录配音全量保留。",
       "独创「理智值 × 狂渊黑化 × 削韧处决」策略回合框架，在压迫感与爆发翻盘之间建立强节奏张力。",
-      "高统一度的猩红彩窗哥特视觉与四幕交互寻访剧场，斩获 TapTap 9.4 高口碑评分。"
+      "斩获 TapTap 9.4 最高口碑评分，现已完整接入本站网页直玩与独立离线包下载。"
     ],
     designNote: "立项核心在于用强风格化视觉与“风险收益双刃剑（理智消耗换取狂渊爆发）”拉开与普通回合制卡牌的体验差距，同时把局外养成与圣堂保底节奏做成零焦虑的单机闭环。",
     banner: "assets/games/banner_1124694.jpg",
@@ -96,6 +98,8 @@ export const GAMES = [
       "assets/shots/shot_1124694_3.jpg",
       "assets/shots/shot_1124694_4.jpg"
     ],
+    playUrl: `${ARCADE_PLUS_BASE}/shili-shaonv/`,
+    downloadUrl: `${RELEASE_PLUS_BASE}/shili-shaonv-offline-web.zip`,
     taptapUrl: "https://www.taptap.cn/app/1124694"
   },
   {
@@ -131,6 +135,104 @@ export const GAMES = [
     playUrl: `${ARCADE_BASE}/jianlouwang/`,
     downloadUrl: `${RELEASE_BASE}/jianlouwang-offline-web.zip`,
     taptapUrl: "https://www.taptap.cn/app/1019402"
+  },
+
+  // ================= 官网独家首发（不再上架第三方平台，本站永久免费直玩） =================
+  {
+    id: "zhengui",
+    status: "exclusive",
+    isNew: true,
+    featured: false,
+    title: "镇诡司：永夜收容",
+    category: "sim",
+    categoryLabel: "中式民俗收容模拟",
+    rating: "",
+    fans: 0,
+    fansText: "官网首发直玩",
+    platform: "官网独家首发 / 网页直接开玩 / 离线下载",
+    archiveNote: "本作未上架第三方平台，现于赤锋工作室官网独家免费首发，完整 6 司 12 舱、32 尊民俗异想体、50 日主线与 32 轨商业母带音效全量开放畅玩。",
+    tags: ["官网首发", "中式脑叶", "32尊异想体", "50日战役"],
+    pitch: "执掌地下六司十二座收容舱！派道徒以供奉、净坛、通灵、镇压试探未知黑影，在煞潮越狱与司主心魔战中守住永夜防线。",
+    highlights: [
+      "32 尊 100% 独立规则机制民俗异想体（禁视线注视、伪装道徒潜伏、四乐章免疫、敲木鱼破无生白莲等），绝无换皮。",
+      "6 大司署 6 层全景监控设施 + 6 场差异化司主心魔抑制战 + 50 日完整主线与天时铭碑多周目继承。",
+      "全量 32 条 Sonniss GDC 商业母带音效 + 5 轨动态情绪切歌国风 BGM，浏览器直开即玩。"
+    ],
+    designNote: "以纯正中式志怪术语体系重构《脑叶公司》式的“未知试探 → 禁忌破译 → 贪婪加班 vs 保命撤离”高张力策略循环，并补足 6 幕手把手聚光灯教学。",
+    banner: "assets/games/banner_zhengui.jpg",
+    icon: "assets/games/icon_zhengui.jpg",
+    screenshots: [
+      "assets/shots/shot_zhengui_1.jpg",
+      "assets/shots/shot_zhengui_2.jpg",
+      "assets/shots/shot_zhengui_3.jpg",
+      "assets/shots/shot_zhengui_4.jpg"
+    ],
+    playUrl: `${ARCADE_PLUS_BASE}/zhengui/`,
+    downloadUrl: `${RELEASE_PLUS_BASE}/zhengui-offline-web.zip`
+  },
+  {
+    id: "six-face-exorcist",
+    status: "exclusive",
+    isNew: true,
+    featured: false,
+    title: "六面镇魔骰",
+    category: "xianxia",
+    categoryLabel: "晚唐雕版策略骰子肉鸽",
+    rating: "",
+    fans: 0,
+    fansText: "官网首发直玩",
+    platform: "官网独家首发 / 网页直接开玩 / 离线下载",
+    archiveNote: "本作未上架第三方平台，现于赤锋工作室官网独家免费首发，含 12 关零随机残局棋谱、50 百鬼图鉴与完整本命骨骰淬炼系统。",
+    tags: ["官网首发", "策略骰子", "晚唐雕版", "12关残局"],
+    pitch: "阴山五更夜行录！率凡人除魔小队手掷六面骨骰，亲手炼面改命、触发跨侠联动与合击绝学，在十重劫难中镇压五十百鬼。",
+    highlights: [
+      "晚唐暗黑志怪雕版美学 × 深度策略骰面构筑：每颗骨骰六面均可淬炼改造，搭配 120 件法器与 36 件规则级奇物。",
+      "全透明战斗意图与精确伤害/必死预演 + 12 关零随机一回合绝杀残局棋谱 + 50 百鬼图鉴与五幕终劫。",
+      "32 条商业母带 Foley 音效 + 4 轨古风器乐动态配乐，竖屏单手与 PC 键鼠双适配。"
+    ],
+    designNote: "用完全透明的敌方锁敌意图、骨骰拖拽预演和亲手改写骰面机制，让策略骰子肉鸽既保留掷骰惊喜，又具备步步为营的解谜级算杀爽感。",
+    banner: "assets/games/banner_six_face_exorcist.jpg",
+    icon: "assets/games/icon_six_face_exorcist.jpg",
+    screenshots: [
+      "assets/shots/shot_six_face_exorcist_1.jpg",
+      "assets/shots/shot_six_face_exorcist_2.jpg",
+      "assets/shots/shot_six_face_exorcist_3.jpg",
+      "assets/shots/shot_six_face_exorcist_4.jpg"
+    ],
+    playUrl: `${ARCADE_PLUS_BASE}/six-face-exorcist/`,
+    downloadUrl: `${RELEASE_PLUS_BASE}/six-face-exorcist-offline-web.zip`
+  },
+  {
+    id: "due-xianzhou",
+    status: "exclusive",
+    isNew: true,
+    featured: false,
+    title: "渡厄仙舟：三层破劫行",
+    category: "xianxia",
+    categoryLabel: "三层仙舟构筑卡牌肉鸽",
+    rating: "",
+    fans: 0,
+    fansText: "官网首发直玩",
+    platform: "官网独家首发 / 网页直接开玩 / 离线下载",
+    archiveNote: "本作未上架第三方平台，现于赤锋工作室官网独家免费首发，含 7 大仙宗 42 种混搭、200 张一卡一画独立卡面与 12 关破劫残局。",
+    tags: ["官网首发", "怪物火车风", "7大仙宗", "200张独立卡面"],
+    pitch: "御青铜玄铁三层仙舟横渡赤红劫海！自由混搭七大仙宗、十四位主帅与两百张零复用精绘神牌，在三层甲板逐级绞杀攀升妖潮。",
+    highlights: [
+      "7 大正交机制仙宗（赤霄剑、丹莲焰、镇狱司、九霄雷、蓬莱偃甲、昆仑妖庭、太极两仪）× 42 种主副混搭 × 8 座定海炉心。",
+      "200 张 100% 一卡一画独立卡面 + 96 全员独立攻击态原画 + 精确无副作用战斗预演与免费单回合悔棋。",
+      "12 大章节轮换大妖王 Boss + 60 件改写底层规则的绝世奇物 + 12 关《破劫残局》棋谱与无尽劫海。"
+    ],
+    designNote: "深度对标《怪物火车 2》的三层立体攻防构筑，重点攻克 2D 卡牌打击感、手牌弧形弹簧手感与 7 宗机制正交化学反应。",
+    banner: "assets/games/banner_due_xianzhou.jpg",
+    icon: "assets/games/icon_due_xianzhou.jpg",
+    screenshots: [
+      "assets/shots/shot_due_xianzhou_1.jpg",
+      "assets/shots/shot_due_xianzhou_2.jpg",
+      "assets/shots/shot_due_xianzhou_3.jpg",
+      "assets/shots/shot_due_xianzhou_4.jpg"
+    ],
+    playUrl: `${ARCADE_PLUS_BASE}/due-xianzhou/`,
+    downloadUrl: `${RELEASE_PLUS_BASE}/due-xianzhou-offline-web.zip`
   },
 
   // ================= 全部其余作品（含已下架复活直玩 + 新作 + 网页原创） =================
@@ -362,14 +464,14 @@ export const GAMES = [
     categoryLabel: "无限流奇幻刷宝 RPG",
     rating: "",
     fans: 68,
-    fansText: "新作上线",
-    platform: "TapTap（移动端 / PC）",
-    tags: ["无限流", "多武器连斩", "十六血统", "水墨绝学"],
+    fansText: "网页直玩 · 新作",
+    platform: "网页直接开玩 / TapTap / 离线下载",
+    tags: ["网页直玩", "无限流", "多武器连斩", "十六血统"],
     pitch: "从一纸冷峻的 YES/NO 契约踏入主神空间，实持十二诸天名刃、双修十六血统，打通基因锁直面二十大位面巨型霸主。",
     highlights: [
       "12 把实持诸天名刃涵盖太刀、重剑、猩红巨镰、磁轨重刃与双刃五大动作体系，打击节奏干脆利落。",
       "5 槽位 15 门手绘全屏水墨绝学 + 即时制精准弹反处刑 + 基因锁爆发，兼顾轻松刷宝与高能操作感。",
-      "十六血统自由双修触发跨系化学反应，向十一重轮回与千层界限发起挑战。"
+      "十六血统自由双修触发跨系化学反应，现已全量上线本站网页直玩与独立离线包。"
     ],
     designNote: "面向无限流刷宝玩家重构了开局前 3 秒反馈节奏（0.48s 落地即斩）与“多武器动作体系 × 双血统化学反应”长线构筑。",
     banner: "assets/games/banner_1199422.jpg",
@@ -380,6 +482,8 @@ export const GAMES = [
       "assets/shots/shot_1199422_3.jpg",
       "assets/shots/shot_1199422_4.jpg"
     ],
+    playUrl: `${ARCADE_PLUS_BASE}/zhushen-gongzheng/`,
+    downloadUrl: `${RELEASE_PLUS_BASE}/zhushen-gongzheng-offline-web.zip`,
     taptapUrl: "https://www.taptap.cn/app/1199422"
   },
   {
@@ -392,14 +496,14 @@ export const GAMES = [
     categoryLabel: "暗黑像素刷宝放置 RPG",
     rating: "",
     fans: 22,
-    fansText: "新作上线",
-    platform: "TapTap（竖屏单手）",
-    tags: ["暗黑刷宝", "三人共库", "符文之语", "硬派像素"],
+    fansText: "网页直玩 · 新作",
+    platform: "网页直接开玩 / TapTap / 离线下载",
+    tags: ["网页直玩", "暗黑刷宝", "三人共库", "符文之语"],
     pitch: "给盾卫刷了半天剑，结果弓手先换上了暗金长弓！三名猎手共享秘库，一边在营地翻行囊配符文之语，上屏战斗不停歇。",
     highlights: [
       "三猎手（盾卫 / 弓手 / 游侠）5 级解锁共享秘库，打出来的跨职业极品装备绝不浪费，越刷越齐整。",
       "即时自动战斗与底部行囊/锻造/换装同屏无缝并行，随时试剑看血条，零切换割裂感。",
-      "深耕暗黑刷宝核心乐趣：词缀取舍、符文之语底材组合与职业套装长线追逐。"
+      "深耕暗黑刷宝核心乐趣，现已上线网页零安装直玩与离线可玩压缩包。"
     ],
     designNote: "瞄准竖屏刷宝放置 RPG 玩家的纯正“出货 + 配装”爽点，以三角色共享秘库放大每一次暗金掉落的有效惊喜率。",
     banner: "assets/games/banner_1239291.jpg",
@@ -410,6 +514,8 @@ export const GAMES = [
       "assets/shots/shot_1239291_3.jpg",
       "assets/shots/shot_1239291_4.jpg"
     ],
+    playUrl: `${ARCADE_PLUS_BASE}/ember-rift/`,
+    downloadUrl: `${RELEASE_PLUS_BASE}/ember-rift-offline-web.zip`,
     taptapUrl: "https://www.taptap.cn/app/1239291"
   },
   {
@@ -422,13 +528,13 @@ export const GAMES = [
     rating: "9.1",
     fans: 5028,
     fansText: "5,028 关注",
-    platform: "TapTap 聚光灯 GameJam",
-    tags: ["9.1 高分", "轮回剧情", "三武器切换", "单人开发"],
+    platform: "网页直接开玩 / TapTap / 离线下载",
+    tags: ["网页直玩", "9.1 高分", "轮回剧情", "三武器切换"],
     pitch: "黑潮吞没城市，你一次次回到灾难之夜。抡沉锚、挥潮刃、张长弓，跨世界七大流派自由混搭杀穿黑潮巨兽。",
     highlights: [
       "TapTap 聚光灯 GameJam 单人全栈独立开发作品，斩获 9.1 高分与 5,000+ 玩家关注。",
       "潮刃连斩 / 沉锚重击 / 长弓远射三种截然不同的动作节奏，配合翻滚弹反直面巨型首领。",
-      "修仙、赛博、魔法、武侠、旧日、星际七大世界观词条同局碰撞。"
+      "修仙、赛博、魔法、武侠、旧日、星际七大世界观词条同局碰撞，现已支持网页直玩与离线下载。"
     ],
     designNote: "在极限 GameJam 周期内验证了“三武器手感差异化 + 轮回叙事钩子 + 跨世界构筑词条”的最小可行乐趣闭环。",
     banner: "assets/games/banner_953233.jpg",
@@ -439,6 +545,8 @@ export const GAMES = [
       "assets/shots/shot_953233_3.jpg",
       "assets/shots/shot_953233_4.jpg"
     ],
+    playUrl: `${ARCADE_PLUS_BASE}/kill-the-sea/`,
+    downloadUrl: `${RELEASE_PLUS_BASE}/kill-the-sea-offline-web.zip`,
     taptapUrl: "https://www.taptap.cn/app/953233"
   },
   {
@@ -451,13 +559,13 @@ export const GAMES = [
     rating: "7.9",
     fans: 4836,
     fansText: "4,836 关注",
-    platform: "TapTap",
-    tags: ["人生模拟", "黑色幽默", "手绘讽刺", "4,836 关注"],
+    platform: "网页直接开玩 / TapTap / 离线下载",
+    tags: ["网页直玩", "人生模拟", "黑色幽默", "手绘讽刺"],
     pitch: "在昆墟，修仙是一门生意。出生即背养育账本，考筑基证、挤高考飞升台，用一世选择活出自己的出路。",
     highlights: [
       "犀利又接地气的“现代现实 × 修仙体系”黑色幽默世界观，引发玩家强烈共鸣与社区热议。",
       "投胎十选三命格 + 童年到宗门全阶段规则切换 + 账单借贷与潜力预支机制。",
-      "累计收获 4,836 玩家关注与 7.9 口碑评分。"
+      "累计收获 4,836 玩家关注与 7.9 口碑评分，现已开放浏览器直玩与离线包下载。"
     ],
     designNote: "用极强生活代入感的账单与阶段门槛包装人生模拟器，让每一个事件选项都直击现实取舍而非无聊堆属性。",
     banner: "assets/games/banner_1024038.jpg",
@@ -468,6 +576,8 @@ export const GAMES = [
       "assets/shots/shot_1024038_3.jpg",
       "assets/shots/shot_1024038_4.jpg"
     ],
+    playUrl: `${ARCADE_PLUS_BASE}/kunxu/`,
+    downloadUrl: `${RELEASE_PLUS_BASE}/kunxu-offline-web.zip`,
     taptapUrl: "https://www.taptap.cn/app/1024038"
   },
   {
@@ -476,19 +586,19 @@ export const GAMES = [
     featured: false,
     title: "拖车模拟器：滨海救援",
     category: "sim",
-    categoryLabel: "3D 第一人称驾驶救援",
+    categoryLabel: "3D WebGL 第一人称驾驶",
     rating: "",
     fans: 938,
     fansText: "938 关注",
-    platform: "TapTap（3D 横屏）",
-    tags: ["真3D驾驶", "物理拖车", "开放滨海", "第一人称"],
-    pitch: "接手滨海 4S 清障汽修厂，驾平板拖车驰援沙滩陷车、跨海夜桥抛锚与花坛超跑，体验硬核物理清障救援。",
+    platform: "网页 3D 直玩 / TapTap / 离线下载",
+    tags: ["3D网页直玩", "物理拖车", "开放滨海", "第一人称"],
+    pitch: "接手滨海 4S 清障汽修厂，驾平板拖车驰援沙滩陷车、跨海夜桥抛锚与花坛超跑，浏览器直开体验真 3D 开放公路救援。",
     highlights: [
-      "支持座舱第一人称 / 第三人称自由切换，内置车载导航、双实时后视镜、雨刮雷暴与沙滩雪地双道车辙。",
+      "16.6 公里滨海开放城市 + 90 组实建 3D 模型直接通过 WebGL 浏览器零安装运行，第一人称驾驶舱实时操控。",
       "推门下车实操：拨动液压杆放下 13° 斜板绞盘拉车、亲手持风炮换胎与搭电应急点火。",
-      "上线后快速攀升至 938+ 玩家关注。"
+      "上线后快速攀升至 938+ 玩家关注，现已支持浏览器 3D 直玩与离线压缩包下载。"
     ],
-    designNote: "在轻量化 3D 引擎中跑通开放公路、吨位物理悬挂、双 RTT 后视镜与下车第一人称作业工具的一体化职业模拟闭环。",
+    designNote: "在轻量化 3D 引擎中跑通开放公路、吨位物理悬挂与下车第一人称作业工具的一体化职业模拟闭环，并跨端打通 Three.js WebGL 渲染。",
     banner: "assets/games/banner_1209196.jpg",
     icon: "assets/games/icon_1209196.jpg",
     screenshots: [
@@ -497,6 +607,8 @@ export const GAMES = [
       "assets/shots/shot_1209196_3.jpg",
       "assets/shots/shot_1209196_4.jpg"
     ],
+    playUrl: `${ARCADE_PLUS_BASE}/highway-tow/`,
+    downloadUrl: `${RELEASE_PLUS_BASE}/highway-tow-offline-web.zip`,
     taptapUrl: "https://www.taptap.cn/app/1209196"
   },
   {
@@ -508,10 +620,10 @@ export const GAMES = [
     categoryLabel: "35秒高能拆包动作",
     rating: "",
     fans: 90,
-    fansText: "永久归档",
-    platform: "永久档案留存（原 TapTap 发行）",
-    archiveNote: "本作已从 TapTap 下架并完成站内永久图文与实机画廊归档（仅 Lua 引擎工程，暂未做网页移植）。",
-    tags: ["官网归档", "35秒一局", "93位角色", "连环翻牌"],
+    fansText: "网页复活直玩",
+    platform: "网页直接开玩 / 离线下载",
+    archiveNote: "本作已从 TapTap 下架，现已通过自研 WebAssembly 引擎在本站完整复活，点击下方即可零安装网页直玩或下载离线包。",
+    tags: ["网页直玩", "35秒一局", "93位角色", "连环翻牌"],
     pitch: "化身直播间主播，35 秒一局单指拖光圈狂拆满桌盲袋，下播许愿碰对连环翻牌冲刺隐藏烫金！",
     highlights: [
       "35 秒高密度超短单局，追击逃跑金包与护盾重包，蓄满热度一键全屏超载爆破。",
@@ -525,7 +637,9 @@ export const GAMES = [
       "assets/shots/shot_1089991_2.jpg",
       "assets/shots/shot_1089991_3.jpg",
       "assets/shots/shot_1089991_4.jpg"
-    ]
+    ],
+    playUrl: `${ARCADE_PLUS_BASE}/baji-live/`,
+    downloadUrl: `${RELEASE_PLUS_BASE}/baji-live-offline-web.zip`
   },
   {
     id: "anchor",

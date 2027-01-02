@@ -12,7 +12,7 @@ function escapeHtml(str) {
 }
 
 function isArchived(game) {
-  if (game.status === "open" || game.status === "web") return false;
+  if (game.status === "open" || game.status === "web" || game.status === "exclusive") return false;
   return STUDIO_CONFIG.archiveAllTapTap || game.status === "archived";
 }
 
@@ -109,6 +109,9 @@ function renderFeatured() {
 let activeFilter = "all";
 
 function getStatusBadgeHtml(g) {
+  if (g.status === "exclusive") {
+    return `<span class="status-chip is-playable">★ 官网首发 · 直玩</span>`;
+  }
   if (g.playUrl) {
     return `<span class="status-chip is-playable">▶ 网页直玩</span>`;
   }
@@ -132,6 +135,8 @@ function renderAllGames() {
     list = GAMES;
   } else if (activeFilter === "playable") {
     list = GAMES.filter((g) => Boolean(g.playUrl));
+  } else if (activeFilter === "exclusive") {
+    list = GAMES.filter((g) => g.status === "exclusive");
   } else if (activeFilter === "archived") {
     list = GAMES.filter((g) => isArchived(g));
   } else {
@@ -177,6 +182,7 @@ function setupFilters() {
   const counts = {
     all: GAMES.length,
     playable: GAMES.filter((g) => Boolean(g.playUrl)).length,
+    exclusive: GAMES.filter((g) => g.status === "exclusive").length,
     archived: GAMES.filter((g) => isArchived(g)).length,
     action: GAMES.filter((g) => g.category === "action").length,
     xianxia: GAMES.filter((g) => g.category === "xianxia").length,
@@ -186,9 +192,10 @@ function setupFilters() {
   const tabs = [
     { key: "all", label: `全部作品 (${counts.all})` },
     { key: "playable", label: `▶ 网页直玩 (${counts.playable})` },
-    { key: "archived", label: `下架永久归档 (${counts.archived})` },
+    { key: "exclusive", label: `★ 官网首发 (${counts.exclusive})` },
+    { key: "archived", label: `下架复活 (${counts.archived})` },
     { key: "action", label: `动作 / RPG (${counts.action})` },
-    { key: "xianxia", label: `修仙 / 奇幻 (${counts.xianxia})` },
+    { key: "xianxia", label: `修仙 / 志怪 (${counts.xianxia})` },
     { key: "sim", label: `模拟经营 (${counts.sim})` },
     { key: "jam", label: `GameJam (${counts.jam})` }
   ];
